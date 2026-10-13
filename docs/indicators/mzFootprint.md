@@ -205,7 +205,7 @@ Imbalance detection highlights clusters where the bid/ask volume ratio is dispro
 |---|---|---|
 | **Show** | true | Enable imbalance detection |
 | **Only Imbalance** | false | Show only imbalanced cells (hide everything else) |
-| **Imbalance, %** | 200 | Ratio threshold — e.g., 200% means one side must be 2x the other |
+| **Imbalance, %** | 200 | Ratio threshold — e.g., 200% means one side must be 3x the other |
 | **Filter** | 0 | Minimum volume on the imbalance side |
 | **Sell/Resistance zone** | Red | Color for sell-side (bid) imbalance |
 | **Buy/Support zone** | MediumSeaGreen | Color for buy-side (ask) imbalance |
@@ -221,7 +221,7 @@ mzFootprint calculates **diagonal imbalance**. A diagonal imbalance at the Ask s
 
 `(71 / 19 - 1) × 100 = 274%`
 
-With the default 200% threshold, this cluster is flagged as an imbalance.
+With the default 200% threshold, this cluster is flagged as an imbalance: 71 lots are more than 3x 19 lots.
 
 **Absorption** is a diagonal imbalance combined with level rejection. The **Depth** parameter (in ticks) defines how far the price must bounce from the absorption level to qualify.
 
