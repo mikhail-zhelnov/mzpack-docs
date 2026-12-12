@@ -1,5 +1,5 @@
 ---
-title: "MZpack Indicators 4.4.5"
+title: "MZpack Indicators w/ Divergence 4.4.5"
 authors: [mzpack]
 tags: [indicators]
 ---
