@@ -19,6 +19,7 @@ The mzVolumeProfile indicator displays horizontal volume distribution across pri
 - **POC and Value Area** (VAH/VAL) with 6 level modes — Off, On, Naked, Extended, Developing, DevelopingNaked
 - **VWAP** with configurable standard deviations
 - **3 TPO level groups** with 10 level types each (Open, Close, High, Low, Mid, IB High, IB Low, TPO POC, TPO VAL, TPO VAH)
+- **TPO structure** with single print lines and areas, poor highs, and poor lows
 - **3 independent stacked profiles** on the chart right margin
 - **Profile statistics** — Volume, Delta, High/Low, Range, POC, VAH/VAL, VWAP, Begin/End, TPOs
 - **Custom profiles** with mouse interaction — add, divide, merge, unmerge, split
@@ -360,6 +361,49 @@ Each group has **10 level types**, each set to `Disabled`, `Extended`, or `Naked
 | **TPO VAH line** | Crimson, Dash, 2px | TPO VAH level line style |
 | **Value color** | LightGray | Level value text color |
 | **Value font** | Montserrat, 11pt | Level value font |
+
+## TPO Structure
+
+Use the **TPO structure** settings to show single prints, poor highs, and poor lows on chart profiles. The two extension settings are off by default. Choose a mode for the structure you want to display.
+
+| Extension | What it shows |
+|---|---|
+| **Off** | Hides the structure. |
+| **ProfileEnd** | Extends the line or area to the end of its source profile. |
+| **ChartEnd** | Extends the line or area to the right edge of the chart. |
+| **UntilIntersection** | Projects the line or area until later price activity ends the extension. |
+
+### Single Prints
+
+A single print is a price level reached in just one TPO period, in a move beyond the range of earlier periods in the same profile. A run of neighboring single prints can be shown as a shaded area. By default, the next TPO period must close to confirm which levels remain single prints.
+
+| Setting | Default | Description |
+|---|---|---|
+| **Singles: extension** | Off | Selects the extension mode for single prints. |
+| **Singles: handling** | NextPeriod | For **ProfileEnd** and **ChartEnd**, **NextPeriod** keeps the range confirmed by the next TPO period. **AllFollowingPeriods** also applies fills from later periods in the source profile. **UntilIntersection** tracks later price visits with either setting, including visits in later profiles. |
+| **Singles: as area** | On | Draws the range as a shaded area. Turn it off to draw a line at the single print price. |
+| **Singles: show unconfirmed areas** | Off | Shows a provisional area when its originating TPO period closes. It can narrow or disappear before the next TPO period closes. Applies when **Singles: as area** is on and an extension is enabled. |
+| **Singles: line** | DarkTurquoise, Dash, 1px | Styles the single print line or area outline. |
+| **Singles: area opacity, %** | 15 | Sets the opacity of the area fill. |
+
+A partial fill narrows the area along its full length. With **UntilIntersection**, a full fill or a print beyond the far edge ends the area at that chart bar. The area remains visible from its origin through the ending bar when they are different bars.
+
+For example, with a 30-minute TPO period, a candidate from 09:30–10:00 can appear at the 10:00 TPO boundary when **Singles: show unconfirmed areas** is on. With it off, the area can appear after the 10:00–10:30 TPO period closes if the candidate is confirmed. **Profile accuracy** controls the resolution of the input data, while **Letter period, min** controls the timing of TPO periods. Historical **Minute** data reconstructs price visits from minute bars. **Tick** data can show a different sequence of visits.
+
+### Poor Highs and Poor Lows
+
+A **Poor High** marks matching highs. A **Poor Low** marks matching lows. The comparison can use TPO periods in the same profile, compare profile extremes with the preceding profile, or use both. Within one profile, the line is confirmed when the later TPO period matches and is drawn from the first matching period. A higher high between two highs or a lower low between two lows invalidates that pair.
+
+| Setting | Default | Description |
+|---|---|---|
+| **Poor high/low: extension** | Off | Selects the extension mode for poor highs and poor lows. |
+| **Poor high/low: compare** | Both | Uses **WithinProfile**, **PriorProfile**, or **Both**. |
+| **Poor high/low: tolerance, TPO increments** | 0 | Maximum difference between the two extrema, measured in TPO price increments. Zero requires an exact match. |
+| **Poor high: line** | OrangeRed, Dash, 1px | Styles Poor High lines. |
+| **Poor low: line** | LimeGreen, Dash, 1px | Styles Poor Low lines. |
+| **Labels** | On | Shows **SP**, **PH**, and **PL** with their prices. |
+
+In **UntilIntersection** mode, the extension ends on the first eligible later chart bar whose price reaches or crosses the level. A Poor High ends at a print at or above its price. A Poor Low ends at a print at or below its price.
 
 ## Profile Statistics
 
