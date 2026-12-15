@@ -124,9 +124,9 @@ Iceberg orders are large hidden orders executed in smaller visible portions. The
 |---|---|---|
 | **Hard** | Live or Market Replay | Uses volumes on best bid/ask price levels to calculate the size of the hidden liquidity. Strict detection requiring strong evidence of iceberg behavior |
 | **Soft** | Live or Market Replay | Adds positive DOM pressure (if any) to the iceberg size calculated by the Hard algorithm. Relaxed detection that flags more potential iceberg activity |
-| **Tape** | Any, including historical | Estimates hidden refilling-iceberg volume from the trade's fill composition rather than from the order book |
+| **Tape** | Any, including historical | Estimates hidden refilling-iceberg volume from the trade's fill composition rather than from best bid/ask volumes |
 
-Hard and Soft read the order book, so they work on **live or Market Replay data only** — NinjaTrader 8 does not provide the Level 2 data needed to reconstruct the book on historical bars. The Tape algorithm has no such limitation.
+Hard and Soft do not read the order book: they need only Level 1 data, the volumes at the best bid and ask. No Level 2 (market depth) subscription is required. They work on **live or Market Replay data only**, because NinjaTrader 8 historical data stores best bid/ask prices but not their volumes. The Tape algorithm has no such limitation.
 
 When iceberg volume is detected, the trade marker is rendered with a special border (Iceberg color). The iceberg border is shown if the iceberg value is greater than or equal to the iceberg filter threshold, even if the Iceberg filter is disabled.
 
@@ -141,7 +141,7 @@ Two thresholds define what counts as a clip:
 
 For a confirmed clip of `N` fills of size `C`, the hidden volume is estimated as `(N − 1) × C`, plus the trailing partial fill when it does not exceed the clip size. The result is deduplicated against the order-book estimate at the trade's start price, so enabling Tape alongside Hard or Soft does not double-count the same liquidity.
 
-Because it reads the stored fill composition of an already-reconstructed trade, the Tape algorithm works on cold historical data where the order book is unavailable. **Reconstruct tape** must be enabled — but unlike Hard and Soft, the Tape algorithm also works with **Reconstruct tape: timestamps only** enabled, which is what makes it the iceberg algorithm to use when [backtesting](../strategies/backtesting.md#4-tape-reconstruction-matching-historical-to-live).
+Because it reads the stored fill composition of an already-reconstructed trade, the Tape algorithm works on cold historical data where best bid/ask volumes are unavailable. **Reconstruct tape** must be enabled — but unlike Hard and Soft, the Tape algorithm also works with **Reconstruct tape: timestamps only** enabled, which is what makes it the iceberg algorithm to use when [backtesting](../strategies/backtesting.md#4-tape-reconstruction-matching-historical-to-live).
 
 **Tape** is an independent toggle, not a value of the **Iceberg: algorithm** setting — you can run it on its own or together with Hard/Soft. Its result is written into the same iceberg volume, so the iceberg filter threshold, **Marker size relative to = Iceberg**, the Iceberg Volume Profile, and the pop-up all use it unchanged. Changing a Tape parameter recalculates the chart on the fly, with no reload.
 
@@ -312,7 +312,7 @@ Markers sized by iceberg volume reveal where hidden orders absorb price movement
 
 ### Historical Iceberg Detection (Tape)
 
-Find refilling icebergs on historical bars, where the order book is unavailable.
+Find refilling icebergs on historical bars, where best bid/ask volumes are unavailable.
 
 | Setting | Value |
 |---|---|
@@ -399,7 +399,7 @@ Default values apply to newly added indicator instances only. Saved templates an
 | **Iceberg: enable** | false | Enable iceberg volume filtering (Manual mode only) |
 | **Iceberg: algorithm** | Hard | Iceberg detection algorithm — Hard or Soft (Manual mode only) |
 | **Iceberg: min volume** | 10 | Minimum iceberg volume (Manual mode only) |
-| **Iceberg: tape** | false | Estimate hidden refilling-iceberg volume from the trade's fill composition. Complements the DOM-based Hard/Soft algorithm, including where the order book is unavailable (shown when Iceberg: enable is on) |
+| **Iceberg: tape** | false | Estimate hidden refilling-iceberg volume from the trade's fill composition. Complements the Hard/Soft algorithm, which uses best bid/ask volumes, including where those volumes are unavailable (shown when Iceberg: enable is on) |
 | **Iceberg: tape min clip** | 20 | Minimum identical-fill size to count as a clip (shown when Iceberg: tape is on) |
 | **Iceberg: tape min refills** | 3 | Minimum number of consecutive identical fills to qualify as a refilling iceberg (shown when Iceberg: tape is on) |
 | **DOM pressure: enable** | false | Enable DOM pressure filtering (Manual mode only) |
