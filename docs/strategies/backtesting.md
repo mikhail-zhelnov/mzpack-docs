@@ -106,7 +106,7 @@ Enable **Reconstruct tape: timestamps only** (group **Orderflow**). Trade bounda
 | Feature | Under timestamps-only |
 |---|---|
 | Big trade volume, aggression, delta | Reconstructed identically in history and live |
-| Iceberg — **Tape** algorithm | **Works** (reads the trade's fill composition, not the order book) |
+| Iceberg — **Tape** algorithm | **Works** (reads the trade's fill composition, not best bid/ask volumes) |
 | Iceberg — **Hard** / **Soft** | Disabled — they read bid/ask volumes, which don't exist on historical data anyway |
 | DOM pressure / DOM support | Disabled — same reason |
 | Smart / Predatory trades | Unavailable historically regardless of this setting |
