@@ -386,7 +386,7 @@ A single print is a price level reached in just one TPO period, in a move beyond
 | **Singles: line** | DarkTurquoise, Dash, 1px | Styles the single print line or area outline. |
 | **Singles: area opacity, %** | 15 | Sets the opacity of the area fill. |
 
-A partial fill narrows the area along its full length. With **UntilIntersection**, a full fill or a print beyond the far edge ends the area at that chart bar. The area remains visible from its origin through the ending bar when they are different bars.
+A partial fill narrows the area along its full length. With **UntilIntersection**, a full fill or a print beyond the far edge ends the extension at that chart bar. When the extension ends on a later bar, the area remains visible from its origin through that bar in both the standard TPO view and **Split**. This includes fills within the same TPO profile.
 
 For example, with a 30-minute TPO period, a candidate from 09:30–10:00 can appear at the 10:00 TPO boundary when **Singles: show unconfirmed areas** is on. With it off, the area can appear after the 10:00–10:30 TPO period closes if the candidate is confirmed. **Profile accuracy** controls the resolution of the input data, while **Letter period, min** controls the timing of TPO periods. Historical **Minute** data reconstructs price visits from minute bars. **Tick** data can show a different sequence of visits.
 
